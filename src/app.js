@@ -8,6 +8,9 @@ const dresseurs = require('./data/dresseurs')
 const verifierId = require('./middlewares/verifierId')
 const {chargerPokemon, chargerDresseur} = require('./middlewares/charger')
 const routerPokemons = require("./routes/pokemons")
+const sequelize = require("./config/sequelize")
+const { error } = require("console")
+
 /* 
 Requête → route → Réponse
 
@@ -73,6 +76,9 @@ app.use((err, req, res, next) => {
     res.status(500).json({message: 'Erreur interne du serveur'})
 })
 
+sequelize.authenticate()
+    .then(() => console.log("Connexion a la bdd réussie"))
+    .catch((error) => console.error("Connexion a la bdd impossible",error.message))
 // Demarre le serveur
 app.listen(port, () => {
     console.log(`Serveur démarré sur http://localhost:${port}`)
