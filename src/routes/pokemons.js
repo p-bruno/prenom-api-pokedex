@@ -6,6 +6,7 @@ const {chargerPokemon} = require('../middlewares/charger')
 const router = express.Router()
 const db = require("../config/database")
 const Pokemon = require('../models/Pokemon')
+const verifierJeton = require("../middlewares/verifierJeton")
 
 // Renvoie la liste des pokémons
 router.get('/', async (req, res) => {
@@ -29,7 +30,7 @@ router.get('/', async (req, res) => {
 })
 
 // Ajoute un pokémon
-router.post('/', async (req, res) => {
+router.post('/', verifierJeton,  async (req, res) => {
     const nom = req.body.nom
     const type = req.body.type
 
@@ -61,7 +62,7 @@ router.get('/:id', verifierId, chargerPokemon,  (req, res) => {
 })
 
 // Modifie un pokémon
-router.put('/:id', verifierId, chargerPokemon, async (req, res) => {
+router.put('/:id', verifierJeton, verifierId, chargerPokemon, async (req, res) => {
     const nom = req.body.nom
     const type = req.body.type
 
@@ -77,7 +78,7 @@ router.put('/:id', verifierId, chargerPokemon, async (req, res) => {
 })
 
 // Supprime un pokémon
-router.delete('/:id', verifierId, async (req, res) =>{
+router.delete('/:id', verifierJeton, verifierId, async (req, res) =>{
     const nombre = await Pokemon.destroy({where: {id: req.id}})
 
     if(nombre === 0) {
