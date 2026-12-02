@@ -10,6 +10,7 @@ const {chargerPokemon, chargerDresseur} = require('./middlewares/charger')
 const routerPokemons = require("./routes/pokemons")
 const sequelize = require("./config/sequelize")
 const { error } = require("console")
+const routerAuth = require('../src/routes/auth')
 
 /* 
 Requête → route → Réponse
@@ -34,6 +35,7 @@ const port = 3000
 app.use(morgan('dev'))
 app.use(express.json())
 app.use("/api/pokemons", routerPokemons)
+app.use("/api/auth", routerAuth)
 
 
 
