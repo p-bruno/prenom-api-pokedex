@@ -13,4 +13,80 @@ servers:
     description: Serveur local
 
 # Les routes
-paths: {}
+# Nom du groupe de route
+tags:
+  - name: Pokémon
+
+paths:
+  # Le chemin de la route
+  /api/pokemons:
+    # La méthode HTTP 
+    get:
+      # Titre de la route
+      tags:
+        - Pokémon
+      summary: Lister les pokémons
+      # Parametre de requete
+      parameters:
+        - name: type
+          in: query
+          description: Filtre les pokémons par type
+          required: false
+          schema:
+            type: string
+            example: feu
+      # Un entrée par code HTTP
+      responses:
+        '200':
+          description: La liste des pokémons
+          content:
+            application/json:
+              # Forme de la réponse = un tableau d'objets
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                      example: 25
+                    nom: 
+                      type: string
+                      example: Pikachu
+                    type:
+                      type: string
+                      example: electrik
+  # 🎙️ {id} = partie variable, comme :id dans Express
+  /api/pokemons/{id}:
+    # 🎙️ Paramètres ici = valables pour toutes les méthodes du chemin
+    parameters:
+      - name: id
+        # 🎙️ in: path → dans l'URL
+        in: path
+        description: Identifiant du Pokémon
+        # 🎙️ Toujours obligatoire dans le chemin
+        required: true
+        schema:
+          type: integer
+          example: 25
+    get:
+      tags:
+        - Pokémon
+      summary: Lire un Pokémon
+      responses:
+        '200':
+          description: Le Pokémon demandé
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    example: 25
+                  nom:
+                    type: string
+                    example: Pikachu
+                  type:
+                    type: string
+                    example: electrik
