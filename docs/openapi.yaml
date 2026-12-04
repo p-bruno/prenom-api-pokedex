@@ -1,0 +1,16 @@
+# version du standard openapi
+openapi: 3.0.3
+
+# Carte didentité du projet
+info:
+  title: API Pokedex
+  description: API REST pir gérer des Pokémons
+  version: 1.0.0
+
+# Adresse du serveur utilisé pour tester les routes
+servers:
+  - url: http://localhost:3000
+    description: Serveur local
+
+# Les routes
+paths: {}

@@ -11,6 +11,10 @@ const routerPokemons = require("./routes/pokemons")
 const sequelize = require("./config/sequelize")
 const { error } = require("console")
 const routerAuth = require('../src/routes/auth')
+const fs = require('fs')
+const path = require('path')
+const YAML = require('yaml')
+const swaggerUi = require('swagger-ui-express')
 
 /* 
 Requête → route → Réponse
@@ -24,6 +28,10 @@ Requête → middleware 1 → middleware 2 → route → Réponse
 // Appel de la fonction express() pour creer une instance de notre application
 // La variable app represente notre serveur web
 const app = express()
+// Lire le fichier texte openapi
+const fichierDoc = fs.readFileSync(path.join(__dirname, '..', 'docs', 'openapi.yaml'), 'utf8')
+// Convertir le text Yaml -> objet JS
+const documentation = YAML.parse(fichierDoc)
 
 // Indique sur quel port le serveur ecoute les requetes envoyees par les clients
 const port = 3000
@@ -36,6 +44,7 @@ app.use(morgan('dev'))
 app.use(express.json())
 app.use("/api/pokemons", routerPokemons)
 app.use("/api/auth", routerAuth)
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(documentation))
 
 
 
