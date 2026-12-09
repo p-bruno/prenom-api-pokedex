@@ -9,8 +9,8 @@ info:
 
 # Adresse du serveur utilisé pour tester les routes
 servers:
-  - url: http://localhost:3000
-    description: Serveur local
+  - url: /
+    description: Serveur qui affiche cette documentation
 
 # Les routes
 # Nom du groupe de route

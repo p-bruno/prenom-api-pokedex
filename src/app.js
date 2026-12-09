@@ -1,4 +1,5 @@
-require("dotenv").config()
+const path = require('path')
+require("dotenv").config({path: path.join(__dirname, '..', '.env')})
 const express = require('express')  
 const { randomInt } = require('crypto')
 const morgan = require('morgan')
@@ -12,7 +13,6 @@ const sequelize = require("./config/sequelize")
 const { error } = require("console")
 const routerAuth = require('../src/routes/auth')
 const fs = require('fs')
-const path = require('path')
 const YAML = require('yaml')
 const swaggerUi = require('swagger-ui-express')
 
@@ -34,7 +34,8 @@ const fichierDoc = fs.readFileSync(path.join(__dirname, '..', 'docs', 'openapi.y
 const documentation = YAML.parse(fichierDoc)
 
 // Indique sur quel port le serveur ecoute les requetes envoyees par les clients
-const port = 3000
+// Port donné par l'hebergeur sinon 3000 pour notre machine car Port n'existe
+const port = process.env.PORT || 3000 
 
 
 
@@ -91,6 +92,7 @@ sequelize.authenticate()
     .then(() => console.log("Connexion a la bdd réussie"))
     .catch((error) => console.error("Connexion a la bdd impossible",error.message))
 // Demarre le serveur
-app.listen(port, () => {
+// Ip donné par l'hébergeur, en local IP = undefined 
+app.listen(port, process.env.IP, () => {
     console.log(`Serveur démarré sur http://localhost:${port}`)
 })
