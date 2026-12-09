@@ -5,7 +5,7 @@ openapi: 3.0.3
 info:
   title: API Pokedex
   description: API REST pour gérer des Pokémons
-  version: 1.0.0
+  version: 1.1.0
 
 # Adresse du serveur utilisé pour tester les routes
 servers:
