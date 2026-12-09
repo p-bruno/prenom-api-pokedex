@@ -46,6 +46,36 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/Pokemon'
+    post:
+      tags: 
+        - Pokémon
+      summary: Créer un pokémon
+      # Le corps de la requete
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PokemonSaisie'
+      responses:
+        '201':
+          description: Pokémon crée
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pokemon'
+              example:
+                id: 51
+                nom: Evoli
+                type: normal
+        '400': 
+          description: Champ manquant
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erreur'
+              example:
+               message: Le champ nom et type sont obligatoires
   # 🎙️ {id} = partie variable, comme :id dans Express
   /api/pokemons/{id}:
     # 🎙️ Paramètres ici = valables pour toutes les méthodes du chemin
@@ -107,3 +137,13 @@ components:
         message:
           type: string
           example: Pokémon introuvable
+    PokemonSaisie:
+      type: object
+      properties:
+        nom:
+          type: string
+          example: Evoli
+        type:
+          type: string
+          example: normal
+    
