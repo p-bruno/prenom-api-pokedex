@@ -50,6 +50,9 @@ paths:
       tags: 
         - Pokémon
       summary: Créer un pokémon
+      # Indique que la route a besoin dun jeton
+      security:
+        - jeton: []
       # Le corps de la requete
       requestBody:
         required: true
@@ -76,6 +79,8 @@ paths:
                 $ref: '#/components/schemas/Erreur'
               example:
                message: Le champ nom et type sont obligatoires
+        '401':
+          $ref: '#/components/responses/NonAuthentifie'
   # 🎙️ {id} = partie variable, comme :id dans Express
   /api/pokemons/{id}:
     # 🎙️ Paramètres ici = valables pour toutes les méthodes du chemin
@@ -146,4 +151,20 @@ components:
         type:
           type: string
           example: normal
-    
+  # réponses réutilisables
+  responses:
+    NonAuthentifie:
+      description: Jeton manquant, invalide ou expiré
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Erreur"
+          example:
+            message: jeton manquant
+  securitySchemes:
+    # Nom du schéma
+    jeton:
+      # en tete autorization: bearer <jeton>
+      type: http
+      scheme: bearer
+      bearerFormat: JWT 
