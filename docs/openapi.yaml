@@ -45,17 +45,7 @@ paths:
               schema:
                 type: array
                 items:
-                  type: object
-                  properties:
-                    id:
-                      type: integer
-                      example: 25
-                    nom: 
-                      type: string
-                      example: Pikachu
-                    type:
-                      type: string
-                      example: electrik
+                  $ref: '#/components/schemas/Pokemon'
   # 🎙️ {id} = partie variable, comme :id dans Express
   /api/pokemons/{id}:
     # 🎙️ Paramètres ici = valables pour toutes les méthodes du chemin
@@ -79,14 +69,41 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                properties:
-                  id:
-                    type: integer
-                    example: 25
-                  nom:
-                    type: string
-                    example: Pikachu
-                  type:
-                    type: string
-                    example: electrik
+                $ref: '#/components/schemas/Pokemon'
+        '404':
+          description: Le Pokémon n'existe pas 
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erreur'
+        '400':
+          description: L'id n'est pas un nombre
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erreur'
+              example:
+                message: L'id doit être un nombre
+
+# Elements réutilisables
+components:
+  schemas:
+    # Nom du schema
+    Pokemon:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 25
+        nom:
+          type: string
+          example: Pikachu
+        type:
+          type: string
+          example: electrik
+    Erreur:
+      type: object
+      properties:
+        message:
+          type: string
+          example: Pokémon introuvable
